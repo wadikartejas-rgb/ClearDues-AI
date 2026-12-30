@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearDues AI Enterprise OS - 4-Tier Global Debt Recovery & Compliance</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+    body{background:linear-gradient(135deg,#0b1120 0%,#172033 50%,#0f172a 100%);color:#f8fafc;min-height:100vh}
+    header{background:rgba(15,23,42,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(148,163,184,0.18);padding:14px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:30}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px;box-shadow:0 4px 18px rgba(99,102,241,0.4)}
+    h1{font-size:19px;font-weight:800}
+    h1 span{color:#38bdf8}
+    .sub{font-size:11px;color:#94a3b8}
+    .role-tabs{display:flex;background:rgba(30,41,59,0.9);padding:4px;border-radius:12px;border:1px solid rgba(148,163,184,0.2);gap:4px;flex-wrap:wrap}
+    .tab-btn{background:transparent;color:#94a3b8;border:none;padding:8px 14px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:none}
+    .tab-btn.active{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 2px 10px rgba(79,70,229,0.4)}
+    .controls{display:flex;align-items:center;gap:8px}
+    select,input[type=text],input[type=file]{background:rgba(30,41,59,0.95);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);padding:8px 12px;border-radius:9px;font-size:12px;outline:none}
+    button{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;border:none;padding:8px 14px;border-radius:9px;font-weight:600;font-size:12px;cursor:pointer;transition:transform .12s}
+    button:hover{transform:translateY(-1px)}
+    .btn-emerald{background:linear-gradient(135deg,#10b981,#059669)}
+    .btn-amber{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-weight:700}
+    .btn-rose{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+    .btn-soft{background:rgba(51,65,85,0.8);border:1px solid rgba(148,163,184,0.25)}
+    main{max-width:1320px;margin:0 auto;padding:24px 28px;display:flex;flex-direction:column;gap:20px}
+    .view-sec{display:none;flex-direction:column;gap:20px}
+    .view-sec.active{display:flex}
+    .banner-nudge{background:linear-gradient(90deg,rgba(16,185,129,0.2),rgba(56,189,248,0.2));border:1px solid rgba(52,211,153,0.45);padding:12px 18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+    .hero-gamify{background:linear-gradient(135deg,rgba(30,41,59,0.88),rgba(49,46,129,0.7));border:1px solid rgba(129,140,248,0.35);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+    @media(max-width:850px){.hero-gamify{grid-template-columns:1fr}}
+    .prog-track{width:100%;height:12px;background:rgba(15,23,42,0.85);border-radius:99px;overflow:hidden;margin:8px 0;border:1px solid rgba(148,163,184,0.2)}
+    .prog-fill{height:100%;width:68%;background:linear-gradient(90deg,#10b981,#06b6d4,#818cf8);border-radius:99px;transition:width .4s ease}
+    .milestones{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .m-badge{background:rgba(15,23,42,0.8);border:1px solid rgba(56,189,248,0.3);padding:8px 12px;border-radius:10px;font-size:11px;display:flex;align-items:center;gap:6px}
+    .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+    .card{background:rgba(15,23,42,0.82);backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,0.16);border-radius:16px;padding:20px}
+    .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;font-weight:700}
+    .kpi-val{font-size:24px;font-weight:800;margin-top:5px;color:#fff}
+    .cyan{color:#38bdf8}.emerald{color:#34d399}.amber{color:#fbbf24}.rose{color:#fda4af}
+    textarea{width:100%;background:rgba(15,23,42,0.92);color:#f8fafc;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:10px;font-size:12px;margin:10px 0;outline:none}
+    .audit-box{margin-top:10px;padding:12px;border-radius:10px;background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.2);font-size:12px}
+    .table-wrap{background:rgba(15,23,42,0.85);border:1px solid rgba(148,163,184,0.16);border-radius:16px;overflow:hidden}
+    .table-head{padding:15px 20px;border-bottom:1px solid rgba(148,163,184,0.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th{background:rgba(15,23,42,0.98);color:#94a3b8;text-align:left;padding:11px 16px;font-size:11px;text-transform:uppercase}
+    td{padding:13px 16px;border-top:1px solid rgba(148,163,184,0.12);vertical-align:middle}
+    .badge{padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700;display:inline-block}
+    .b-green{background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35)}
+    .b-amber{background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.35)}
+    .b-red{background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.35)}
+    .mini-btn{padding:5px 10px;font-size:11px;border-radius:7px;margin:3px 4px 0 0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CD</div>
+      <div>
+        <h1>ClearDues AI <span>Enterprise OS</span></h1>
+        <p class="sub">4-Tier Unbroken Hierarchy: Agent Co-Pilot -> Team Leader KRA -> Manager -> Bank Executive</p>
+      </div>
+    </div>
+
+    <div class="role-tabs">
+      <button class="tab-btn active" onclick="switchRole('agent',this)">1. Agent Co-Pilot</button>
+      <button class="tab-btn" onclick="switchRole('tl',this)">2. Team Leader (KRA & Variance)</button>
+      <button class="tab-btn" onclick="switchRole('manager',this)">3. Reporting Manager</button>
+      <button class="tab-btn" onclick="switchRole('exec',this)">4. Bank Executive</button>
+    </div>
+
+    <div class="controls">
+      <select id="regionSelect" onchange="recalculateAll()">
+        <option value="INDIA_RBI">INDIA - RBI Code</option>
+        <option value="USA_FDCPA">USA - FDCPA</option>
+        <option value="UK_FCA">UK - FCA CONC 7</option>
+      </select>
+      <button class="btn-emerald" onclick="exportFullAudit()">1-Click Audit CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ROLE 1: AGENT VIEW -->
+    <div id="view-agent" class="view-sec active">
+      <div id="liveTlBanner" class="banner-nudge">
+        <span><b>Live TL Coaching Feed:</b> <span id="tlNudgeText">Great momentum Tejas! Focus on B2 (31-60 DPD) accounts to unlock your 85% milestone bonus.</span></span>
+        <span class="badge b-green">Real-Time Sync Active</span>
+      </div>
+
+      <section class="hero-gamify">
+        <div>
+          <div style="display:flex;justify-content:space-between">
+            <span style="font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase">Agent Daily Target & Milestone Tracker</span>
+            <span id="xpBadge" style="font-size:12px;font-weight:700;color:#34d399">Level 4 Specialist - 1,450 XP</span>
+          </div>
+          <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1">
+            <span id="targetText">Achieved: 68% of Daily Resolution Target</span>
+            <span>Next Milestone: 85% Bonus Unlock</span>
+          </div>
+        </div>
+        <div class="milestones">
+          <div class="m-badge"><b class="emerald">100%</b> Compliance Streak</div>
+          <div class="m-badge"><b class="cyan" id="ptpCountBadge">2 PTPs</b> Locked</div>
+          <div class="m-badge"><b class="amber" id="escCountBadge">1 Escalated</b> to TL</div>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="font-size:15px;font-weight:700">On-Spot Regulatory Safety Shield</h2>
+            <span id="contactHours" class="badge b-green">08:00 - 19:00 IST</span>
+          </div>
+          <textarea id="msgInput" rows="2">Pay your overdue EMI today or police will arrest you and inform your neighbor</textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button onclick="runCompliance()">Verify Compliance</button>
+            <button class="btn-emerald" onclick="loadSafeScript()">1-Click Smart Rewrite (+50 XP)</button>
+          </div>
+          <div id="auditResult" class="audit-box"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:15px;font-weight:700">Smart CRM Queue Ingestion</h2>
+          <p style="font-size:12px;color:#94a3b8;margin-top:4px">Upload CSV (name,account_id,dpd,amount) or reset demo accounts. All updates sync live to TL.</p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
+            <input type="file" accept=".csv" onchange="handleCsvUpload(event)" />
+            <button class="btn-soft" onclick="loadSampleData()">Reset Sample Queue</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center">
+            <div style="background:#0b1120;padding:10px;border-radius:10px"><div style="font-size:11px;color:#94a3b8">APR Score</div><div class="emerald" style="font-weight:800;font-size:15px">94%</div></div>
+            <div style="background:#0b1120;padding:10px;border-radius:10px"><div style="font-size:11px;color:#94a3b8">Break Used</div><div class="cyan" style="font-weight:800;font-size:15px">22 / 45m</div></div>
+            <div style="background:#0b1120;padding:10px;border-radius:10px"><div style="font-size:11px;color:#94a3b8">Variance</div><div class="emerald" style="font-weight:800;font-size:15px">+4.2%</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <div class="table-head">
+          <h2 style="font-size:15px;font-weight:700">Agent Smart CRM Queue (Auto-Syncs Remarks & Escalations to Team Leader)</h2>
+          <span class="badge b-green">Live Hierarchy Sync</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Borrower</th><th>DPD Stage</th><th>Overdue</th><th>Guided Script & Disposition</th><th>CRM Remark & Escalation</th></tr></thead>
+            <tbody id="agentTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ROLE 2: TEAM LEADER VIEW -->
+    <div id="view-tl" class="view-sec">
+      <section class="grid4">
+        <div class="card"><div class="kpi-label">Team APR (Productivity)</div><div class="kpi-val emerald">89.4%</div></div>
+        <div class="card"><div class="kpi-label">Break Variance Alerts</div><div id="tlVarAlerts" class="kpi-val rose">1 Agent Flagged</div></div>
+        <div class="card"><div class="kpi-label">Priority Escalations</div><div id="tlEscCount" class="kpi-val amber">1 Pending</div></div>
+        <div class="card"><div class="kpi-label">EOD Reporting Status</div><div id="eodStatus" class="kpi-val cyan" style="font-size:16px;margin-top:10px">Ready for Manager</div></div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <h2 style="font-size:15px;font-weight:700">Real-Time Agent Coaching & Live Nudge</h2>
+          <p style="font-size:12px;color:#94a3b8;margin-top:4px">Send an instant guidance banner directly to Agent screens without interrupting calls.</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <input type="text" id="tlCoachInput" style="flex:1" value="Priority Alert: Focus on high-value B2 accounts & keep break adherence under 45 mins." />
+            <button class="btn-emerald" onclick="sendTlNudge()">Push Live Feedback</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:15px;font-weight:700">1-Click TL KRA & EOD Manager Roll-up</h2>
+          <p style="font-size:12px;color:#94a3b8;margin-top:4px">Consolidate APR, Break Shrinkage, Variance Actions & PTPs for Reporting Manager.</p>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button onclick="exportFullAudit()">Download KRA Report (CSV)</button>
+            <button class="btn-amber" onclick="forwardToManager()">1-Click Forward EOD to Manager</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <div class="table-head">
+          <h2 style="font-size:15px;font-weight:700">Agent KRA, APR & Break Variance Radar (Auto-Detects System Discrepancies)</h2>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Agent Name</th><th>APR %</th><th>Break Adherence</th><th>Target Variance</th><th>System Diagnosis & TL Action</th></tr></thead>
+            <tbody id="tlVarianceBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <div class="table-head">
+          <h2 style="font-size:15px;font-weight:700">Priority Escalation Desk (TL Self-Takeover & Direct Closure)</h2>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Account</th><th>DPD & Balance</th><th>Agent Remark</th><th>Status</th><th>TL Priority Action</th></tr></thead>
+            <tbody id="tlEscBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ROLE 3: REPORTING MANAGER VIEW -->
+    <div id="view-manager" class="view-sec">
+      <section class="grid4">
+        <div class="card"><div class="kpi-label">Floor Recovery Rate</div><div class="kpi-val emerald">76.8%</div></div>
+        <div class="card"><div class="kpi-label">Net Variance Index</div><div class="kpi-val cyan">-1.4% (Healthy)</div></div>
+        <div class="card"><div class="kpi-label">Compliance Audit Score</div><div class="kpi-val emerald">100%</div></div>
+        <div class="card"><div class="kpi-label">TL EOD Submissions</div><div id="mgrFeedStatus" class="kpi-val amber" style="font-size:15px;margin-top:10px">Live Sync Active</div></div>
+      </section>
+
+      <section class="table-wrap">
+        <div class="table-head">
+          <h2 style="font-size:15px;font-weight:700">Team Leader Consolidated Performance & Variance Governance</h2>
+          <button class="btn-emerald" onclick="approveExecReport()">Approve & Sync to Bank Executive</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Team Leader</th><th>Team Size</th><th>Avg APR</th><th>Break Variance</th><th>PTPs Locked</th><th>Escalations Closed</th><th>Governance Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Tejas Wadikar (Collections Pod A)</b></td><td>18 Agents</td><td class="emerald"><b>91.2%</b></td><td>0.8% (Within SLA)</td><td id="mgrPtpCell"><b>42</b></td><td id="mgrClosedCell"><b>14</b></td><td><span class="badge b-green">EOD Verified</span></td></tr>
+              <tr><td><b>Rohan Patil (Collections Pod B)</b></td><td>16 Agents</td><td class="amber"><b>84.5%</b></td><td>4.1% (Coaching Active)</td><td><b>31</b></td><td><b>9</b></td><td><span class="badge b-amber">Action Logged</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ROLE 4: BANK EXECUTIVE / LEADERSHIP VIEW -->
+    <div id="view-exec" class="view-sec">
+      <section class="grid4">
+        <div class="card"><div class="kpi-label">Total Portfolio Exposure</div><div id="execExposure" class="kpi-val cyan">INR 8,97,500</div></div>
+        <div class="card"><div class="kpi-label">Projected 7-Day Recovery</div><div id="execProjected" class="kpi-val emerald">INR 6,45,000</div></div>
+        <div class="card"><div class="kpi-label">Regulatory Violation Risk</div><div class="kpi-val emerald">0.00% (Zero)</div></div>
+        <div class="card"><div class="kpi-label">Automation Efficiency Gain</div><div class="kpi-val amber">+38% Faster</div></div>
+      </section>
+
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+        <div>
+          <h2 style="font-size:17px;font-weight:800;color:#fff">Zero-Friction Executive & Bank Client Command Center</h2>
+          <p style="font-size:13px;color:#94a3b8;margin-top:6px">100% verified data rolled up seamlessly from Agent CRM -> Team Leader KRA -> Reporting Manager. Zero manual spreadsheet errors.</p>
+          <p id="execSignoff" style="font-size:12px;color:#34d399;margin-top:8px;font-weight:700">Live Status: All regulatory guardrails (RBI / FDCPA / FCA) active & verified.</p>
+        </div>
+        <button class="btn-emerald" onclick="exportFullAudit()">Download Board & Bank Audit Package</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const RULES = {
+      INDIA_RBI:{currency:'INR',hours:'08:00 - 19:00 IST',law:'RBI Fair Practice Code',banned:['jail','police','arrest','shame','neighbor','family','seize','blacklist']},
+      USA_FDCPA:{currency:'USD',hours:'08:00 - 21:00 Local',law:'15 U.S.C. 1692 (FDCPA)',banned:['arrest','sheriff','garnish tomorrow','federal crime','lawsuit today','neighbor']},
+      UK_FCA:{currency:'GBP',hours:'08:00 - 21:00 UK',law:'FCA CONC 7 Guidelines',banned:['bailiff today','court order issued','harass','vulnerable','mental health']}
+    };
+
+    let accounts = [], xp = 1450, pct = 68, ptpCount = 2, closedByTl = 14;
+    let agentsKRA = [
+      { name: 'Priya Nair', apr: 95, breakMins: '28 / 45m', variance: '+5.4% Ahead', status: 'Optimal', flagged: false },
+      { name: 'Karan Mehta', apr: 71, breakMins: '64 / 45m (+19m)', variance: '-14.2% Lagging', status: 'Break & APR Variance', flagged: true },
+      { name: 'Ananya Joshi', apr: 91, breakMins: '35 / 45m', variance: '+2.1% Ahead', status: 'Optimal', flagged: false }
+    ];
+
+    function switchRole(role, btn){
+      document.querySelectorAll('.view-sec').forEach(el=>el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+      document.getElementById('view-'+role).classList.add('active');
+      btn.classList.add('active');
+      recalculateAll();
+    }
+
+    function addXp(pts, boost){
+      xp+=pts; pct=Math.min(100, pct+boost);
+      document.getElementById('xpBadge').innerText=`Level 4 Specialist - ${xp.toLocaleString()} XP`;
+      document.getElementById('progFill').style.width=pct+'%';
+      document.getElementById('targetText').innerText=pct>=85?`Milestone Unlocked! ${pct}% Daily Goal Achieved`:`Achieved: ${pct}% of Daily Resolution Target`;
+    }
+
+    function loadSampleData(){
+      accounts=[
+        {name:'Rajesh Sharma',id:'LN-8841',dpd:18,amount:24500,remark:'Verified salary date; ready for UPI link',status:'Active',escalated:false},
+        {name:'Sneha Kulkarni',id:'LN-9024',dpd:47,amount:118000,remark:'Requested 5-day grace due to medical bill',status:'PTP Locked',escalated:false},
+        {name:'Vikram Deshmukh',id:'LN-7712',dpd:78,amount:265000,remark:'High-value dispute on late fee waiver - Needs TL',status:'Escalated to TL',escalated:true},
+        {name:'Amitabh Verma',id:'LN-6509',dpd:112,amount:490000,remark:'Requested One-Time Settlement (OTS) quote',status:'Active',escalated:false}
+      ];
+      recalculateAll();
+    }
+
+    function handleCsvUpload(e){
+      const f=e.target.files[0]; if(!f)return;
+      const r=new FileReader();
+      r.onload=ev=>{
+        const lines=ev.target.result.split(/\r?\n/).filter(Boolean), parsed=[];
+        for(let i=1;i<lines.length;i++){
+          const [name,id,dpd,amount]=lines[i].split(',');
+          if(name&&dpd&&amount) parsed.push({name:name.trim(),id:(id||'AC-'+i).trim(),dpd:parseInt(dpd),amount:parseFloat(amount),remark:'New allocation',status:'Active',escalated:false});
+        }
+        if(parsed.length){accounts=parsed;recalculateAll();}
+      };
+      r.readAsText(f);
+    }
+
+    function classify(dpd,amount,cur){
+      if(dpd<=30) return {bucket:'B1 (0-30 DPD)',badge:'b-green',script:`Hi, gentle reminder for your ${cur} ${amount.toLocaleString()} installment. Pay via official link today to keep your credit score strong.`};
+      if(dpd<=60) return {bucket:'B2 (31-60 DPD)',badge:'b-amber',script:`We value our relationship and want to avoid extra fees on ${cur} ${amount.toLocaleString()}. Can we lock a payment date within 7 days?`};
+      if(dpd<=90) return {bucket:'B3 (61-90 DPD)',badge:'b-red',script:`Your ${cur} ${amount.toLocaleString()} account is eligible for a structured repayment plan. Let's connect today.`};
+      return {bucket:'NPA (90+ DPD)',badge:'b-red',script:`Resolution update: Your ${cur} ${amount.toLocaleString()} balance is overdue by ${dpd} days. Contact us for settlement options.`};
+    }
+
+    function lockPtp(idx){
+      accounts[idx].status='PTP Locked';
+      ptpCount++;
+      document.getElementById('ptpCountBadge').innerText=ptpCount+' PTPs';
+      document.getElementById('mgrPtpCell').innerHTML=`<b>${40+ptpCount}</b>`;
+      addXp(150,6);
+      recalculateAll();
+    }
+
+    function escalateToTl(idx){
+      accounts[idx].escalated=true;
+      accounts[idx].status='Escalated to TL';
+      addXp(50,2);
+      recalculateAll();
+    }
+
+    function updateRemark(idx, val){
+      accounts[idx].remark=val;
+    }
+
+    function tlTakeoverClose(idx){
+      accounts[idx].escalated=false;
+      accounts[idx].status='Closed by TL (Priority)';
+      accounts[idx].remark+=' [Resolved & Closed by TL]';
+      closedByTl++;
+      document.getElementById('mgrClosedCell').innerHTML=`<b>${closedByTl}</b>`;
+      recalculateAll();
+    }
+
+    function sendTlNudge(){
+      const msg=document.getElementById('tlCoachInput').value;
+      document.getElementById('tlNudgeText').innerText=msg;
+      alert('Live coaching nudge pushed to all active Agent screens!');
+    }
+
+    function resolveVariance(i){
+      agentsKRA[i].flagged=false;
+      agentsKRA[i].status='Coaching Triggered';
+      agentsKRA[i].variance='Recovering (+1.2%)';
+      recalculateAll();
+    }
+
+    function forwardToManager(){
+      document.getElementById('eodStatus').innerText='Forwarded to Manager';
+      document.getElementById('mgrFeedStatus').innerText='EOD Received Just Now';
+      alert('End-of-Day KRA, Variance & Recovery Report forwarded to Reporting Manager!');
+    }
+
+    function approveExecReport(){
+      document.getElementById('execSignoff').innerText='Executive Sign-off Complete: All Pod A & B metrics verified and synced to Bank Leadership.';
+      alert('Consolidated report approved & synced to Bank Executive Dashboard!');
+    }
+
+    function recalculateAll(){
+      const regKey=document.getElementById('regionSelect').value, reg=RULES[regKey];
+      document.getElementById('contactHours').innerText=reg.hours;
+      let total=0, escList=[];
+      const tbody=document.getElementById('agentTableBody'); tbody.innerHTML='';
+
+      accounts.forEach((a,idx)=>{
+        total+=a.amount;
+        const c=classify(a.dpd,a.amount,reg.currency);
+        if(a.escalated) escList.push({a,idx});
+        const stBadge=a.status.includes('Closed')||a.status.includes('PTP')?'b-green':(a.escalated?'b-red':'b-amber');
+        tbody.innerHTML+=`<tr>
+          <td><b>${a.name}</b><div style="font-size:11px;color:#94a3b8">${a.id}</div></td>
+          <td><span class="badge ${c.badge}">${a.dpd}d - ${c.bucket}</span></td>
+          <td><b>${reg.currency} ${a.amount.toLocaleString()}</b></td>
+          <td style="max-width:340px">
+            <div style="font-size:11px;color:#cbd5e1;margin-bottom:5px">${c.script}</div>
+            <button class="mini-btn btn-emerald" onclick="lockPtp(${idx})">Lock PTP (+150 XP)</button>
+            <button class="mini-btn btn-rose" onclick="escalateToTl(${idx})">Escalate to TL</button>
+          </td>
+          <td>
+            <span class="badge ${stBadge}" style="margin-bottom:5px">${a.status}</span>
+            <input type="text" value="${a.remark}" onchange="updateRemark(${idx},this.value)" style="width:100%;font-size:11px;padding:6px" />
+          </td>
+        </tr>`;
+      });
+
+      document.getElementById('escCountBadge').innerText=escList.length+' Escalated';
+      document.getElementById('tlEscCount').innerText=escList.length+' Pending';
+      document.getElementById('execExposure').innerText=reg.currency+' '+total.toLocaleString();
+      document.getElementById('execProjected').innerText=reg.currency+' '+Math.round(total*0.72).toLocaleString();
+
+      const varBody=document.getElementById('tlVarianceBody'); varBody.innerHTML='';
+      let flaggedCount=0;
+      agentsKRA.forEach((ag,i)=>{
+        if(ag.flagged) flaggedCount++;
+        varBody.innerHTML+=`<tr>
+          <td><b>${ag.name}</b></td>
+          <td><b class="${ag.apr<80?'rose':'emerald'}">${ag.apr}%</b></td>
+          <td>${ag.breakMins}</td>
+          <td><span class="badge ${ag.flagged?'b-red':'b-green'}">${ag.variance}</span></td>
+          <td>${ag.flagged?`<button class="mini-btn btn-amber" onclick="resolveVariance(${i})">Trigger Break/APR Action</button>`:'<span class="emerald">On Track</span>'}</td>
+        </tr>`;
+      });
+      document.getElementById('tlVarAlerts').innerText=flaggedCount+' Agent Flagged';
+
+      const escBody=document.getElementById('tlEscBody'); escBody.innerHTML='';
+      if(!escList.length){
+        escBody.innerHTML='<tr><td colspan="5" style="color:#94a3b8;text-align:center">All priority escalations resolved!</td></tr>';
+      } else {
+        escList.forEach(({a,idx})=>{
+          escBody.innerHTML+=`<tr>
+            <td><b>${a.name}</b> (${a.id})</td>
+            <td>${a.dpd}d â€¢ <b>${reg.currency} ${a.amount.toLocaleString()}</b></td>
+            <td>${a.remark}</td>
+            <td><span class="badge b-red">Needs TL Takeover</span></td>
+            <td><button class="mini-btn btn-emerald" onclick="tlTakeoverClose(${idx})">Takeover & Close Case</button></td>
+          </tr>`;
+        });
+      }
+      runCompliance();
+    }
+
+    function runCompliance(){
+      const regKey=document.getElementById('regionSelect').value, reg=RULES[regKey];
+      const txt=document.getElementById('msgInput').value.toLowerCase();
+      const hits=reg.banned.filter(w=>txt.includes(w));
+      const box=document.getElementById('auditResult');
+      if(hits.length){
+        box.innerHTML=`<span class="rose"><b>Blocked (${regKey}):</b></span> Restricted words (<b>${hits.join(', ')}</b>) violate ${reg.law}. Click Smart Rewrite.`;
+      } else {
+        box.innerHTML=`<span class="emerald"><b>100% Compliant (${regKey}):</b></span> Approved under ${reg.law} for ${reg.hours}.`;
+      }
+    }
+
+    function loadSafeScript(){
+      const reg=RULES[document.getElementById('regionSelect').value];
+      document.getElementById('msgInput').value=`Hello, courtesy reminder regarding your ${reg.currency} balance. Reply here to lock a flexible payment date this week.`;
+      runCompliance(); addXp(50,3);
+    }
+
+    function exportFullAudit(){
+      const reg=RULES[document.getElementById('regionSelect').value];
+      let csv='Borrower,Account_ID,DPD,Currency,Overdue,Status,Agent_Remark\n';
+      accounts.forEach(a=>{csv+=`"${a.name}","${a.id}",${a.dpd},${reg.currency},${a.amount},"${a.status}","${a.remark}"\n`;});
+      const blob=new Blob([csv],{type:'text/csv'});
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(blob);
+      link.download=`ClearDues AI_Enterprise_Audit_${document.getElementById('regionSelect').value}.csv`;
+      link.click();
+    }
+
+    loadSampleData();
+  </script>
+</body>
+</html>
